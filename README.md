@@ -2,18 +2,18 @@
 
 **English** | [简体中文](README.zh-CN.md)
 
-The open parts of [KRINO MATRIX](https://krinomatrix.com): a client SDK and API docs for the KRINO WORLD app, and the inference framework of the KRINO Matrix decision model.
+The open parts of [KRINO MATRIX](https://krinomatrix.com): a client SDK and API docs for the Metaxy app, and the inference framework of the KRINO Matrix decision model.
 
 | | |
 | --- | --- |
-| [`sdk/python/`](sdk/python) | Python client for KRINO WORLD: accounts, characters, chat (whole or streamed replies), memory, speech |
+| [`sdk/python/`](sdk/python) | Python client for Metaxy: accounts, characters, chat (whole or streamed replies), memory, speech |
 | [`docs/api/`](docs/api) | API guide and the full OpenAPI 3.1 schema |
 | [`model/`](model) · [`krino/`](krino) | Inference framework of the KRINO Matrix decision model |
 | [Hugging Face](https://huggingface.co/yuxiaohuang2004/krino_matrix) | Model weights (`matrix-mmbert/`) |
 
-## KRINO WORLD SDK
+## Metaxy SDK
 
-KRINO WORLD is a platform of AI characters that remember you. You can talk to them by text or voice in the browser, at [krinomatrix.com/cn/products/world/](https://krinomatrix.com/cn/products/world/) (mainland China) or [krinomatrix.com/global/products/world/](https://krinomatrix.com/global/products/world/) (international). The SDK uses the same API as the app.
+Metaxy is a platform of AI characters that remember you. You can talk to them by text or voice in the browser, at [krinomatrix.com/cn/products/metaxy/](https://krinomatrix.com/cn/products/metaxy/) (mainland China) or [krinomatrix.com/global/products/metaxy/](https://krinomatrix.com/global/products/metaxy/) (international). The SDK uses the same API as the app.
 
 ```bash
 pip install krino-world
@@ -41,7 +41,7 @@ KRINO Matrix takes a decision case: the state, a goal, constraints (hard ones, o
 - **constraints**: for each action and constraint, the probability that the action breaks it
 - **selection**: a distribution over the actions, weighing all of the above
 
-The decision filters first and then selects. An action that likely breaks a hard constraint is excluded, whatever its other scores, and the most probable action among the rest is chosen. In KRINO WORLD, this model is the experimental interaction policy (`KRINO_POLICY=matrix`): at each event it picks how the character responds.
+The decision filters first and then selects. An action that likely breaks a hard constraint is excluded, whatever its other scores, and the most probable action among the rest is chosen. In Metaxy, this model is the experimental interaction policy (`KRINO_POLICY=matrix`): at each event it picks how the character responds.
 
 The model is a shared [`jhu-clsp/mmBERT-base`](https://huggingface.co/jhu-clsp/mmBERT-base) encoder with three heads. It reads Chinese and English. Benchmark results are on the [model card](https://huggingface.co/yuxiaohuang2004/krino_matrix), and the full report is in [`experiments/krino-matrix-v1-mmbert/`](experiments/krino-matrix-v1-mmbert/results/report.md).
 

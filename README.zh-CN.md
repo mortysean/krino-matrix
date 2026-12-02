@@ -2,18 +2,18 @@
 
 [English](README.md) | **简体中文**
 
-[决策矩阵 KRINO MATRIX](https://krinomatrix.com) 的开源部分：KRINO WORLD 应用的客户端 SDK 和接口文档，以及 KRINO Matrix 决策模型的推理框架。
+[决策矩阵 KRINO MATRIX](https://krinomatrix.com) 的开源部分：Metaxy 应用的客户端 SDK 和接口文档，以及 KRINO Matrix 决策模型的推理框架。
 
 | | |
 | --- | --- |
-| [`sdk/python/`](sdk/python) | KRINO WORLD 的 Python 客户端：账号、角色、对话（整句或流式）、记忆、语音 |
+| [`sdk/python/`](sdk/python) | Metaxy 的 Python 客户端：账号、角色、对话（整句或流式）、记忆、语音 |
 | [`docs/api/`](docs/api) | 接口说明和完整的 OpenAPI 3.1 规范 |
 | [`model/`](model) · [`krino/`](krino) | KRINO Matrix 决策模型的推理框架 |
 | [Hugging Face](https://huggingface.co/yuxiaohuang2004/krino_matrix) | 模型权重（`matrix-mmbert/`） |
 
-## KRINO WORLD SDK
+## Metaxy SDK
 
-KRINO WORLD 是一个 AI 角色平台，角色会记得你。在浏览器里就能和她们用文字、语音聊天：[krinomatrix.com/cn/products/world/](https://krinomatrix.com/cn/products/world/)（中国大陆）、[krinomatrix.com/global/products/world/](https://krinomatrix.com/global/products/world/)（国际）。SDK 用的接口和网页版完全一样。
+Metaxy 是一个 AI 角色平台，角色会记得你。在浏览器里就能和她们用文字、语音聊天：[krinomatrix.com/cn/products/metaxy/](https://krinomatrix.com/cn/products/metaxy/)（中国大陆）、[krinomatrix.com/global/products/metaxy/](https://krinomatrix.com/global/products/metaxy/)（国际）。SDK 用的接口和网页版完全一样。
 
 ```bash
 pip install krino-world
@@ -41,7 +41,7 @@ KRINO Matrix 的输入是一个决策问题：当前状态、目标、约束（�
 - **约束（constraints）**：每个行动违反每条约束的概率
 - **选择（selection）**：综合以上，在各行动之间的选择分布
 
-决策时先过滤、再选择：可能违反硬约束的行动直接排除，不管其他分数多高；在剩下的行动里，选概率最高的那个。在 KRINO WORLD 里，这个模型是实验性的互动策略（`KRINO_POLICY=matrix`），每次事件发生时，由它选择角色怎么回应。
+决策时先过滤、再选择：可能违反硬约束的行动直接排除，不管其他分数多高；在剩下的行动里，选概率最高的那个。在 Metaxy 里，这个模型是实验性的互动策略（`KRINO_POLICY=matrix`），每次事件发生时，由它选择角色怎么回应。
 
 模型由共享的 [`jhu-clsp/mmBERT-base`](https://huggingface.co/jhu-clsp/mmBERT-base) 编码器加三个输出头组成，支持中文和英文。评测结果见[模型卡](https://huggingface.co/yuxiaohuang2004/krino_matrix)，完整报告在 [`experiments/krino-matrix-v1-mmbert/`](experiments/krino-matrix-v1-mmbert/results/report.md)。
 

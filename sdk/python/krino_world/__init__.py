@@ -1,4 +1,4 @@
-"""Python client for the KRINO WORLD API."""
+"""Python client for the Metaxy API."""
 from .client import REGIONS, Client, Event, KrinoError
 
 __all__ = ["Client", "Event", "KrinoError", "REGIONS"]

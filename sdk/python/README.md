@@ -2,7 +2,7 @@
 
 **English** | [简体中文](https://github.com/mortysean/krino-matrix/blob/main/sdk/python/README.zh-CN.md)
 
-A Python client for the [KRINO WORLD API](https://github.com/mortysean/krino-matrix/blob/main/docs/api/README.md). It needs Python 3.10+ and its only dependency is `httpx`.
+A Python client for the [Metaxy API](https://github.com/mortysean/krino-matrix/blob/main/docs/api/README.md). It needs Python 3.10+ and its only dependency is `httpx`.
 
 ```bash
 pip install krino-world
@@ -12,7 +12,7 @@ Full reference and quick start: [krinomatrix.com/global/developers](https://krin
 
 ## API key
 
-Sign in to KRINO WORLD and create a key under **Settings → API keys**. It starts with `km_`, is shown only once, and stays valid until you delete it. Keep it like a password; the easiest place is an environment variable:
+Sign in to Metaxy and create a key under **Settings → API keys**. It starts with `km_`, is shown only once, and stays valid until you delete it. Keep it like a password; the easiest place is an environment variable:
 
 ```bash
 export KRINO_API_KEY=km_...

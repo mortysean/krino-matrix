@@ -8,7 +8,7 @@ In mainland China set HF_ENDPOINT=https://hf-mirror.com, or pass endpoint=.
 from ..network import hub_client
 
 REPO = "yuxiaohuang2004/krino_matrix"
-CHECKPOINT = "matrix-mmbert"    # the same weights the KRINO WORLD interaction policy runs
+CHECKPOINT = "matrix-mmbert"    # the same weights the Metaxy interaction policy runs
 
 
 def download(

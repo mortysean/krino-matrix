@@ -2,7 +2,7 @@
 
 [English](https://github.com/mortysean/krino-matrix/blob/main/sdk/python/README.md) | **简体中文**
 
-[KRINO WORLD 接口](https://github.com/mortysean/krino-matrix/blob/main/docs/api/README.zh-CN.md)的 Python 客户端。需要 Python 3.10+，唯一的依赖是 `httpx`。
+[Metaxy 接口](https://github.com/mortysean/krino-matrix/blob/main/docs/api/README.zh-CN.md)的 Python 客户端。需要 Python 3.10+，唯一的依赖是 `httpx`。
 
 ```bash
 pip install krino-world
@@ -12,7 +12,7 @@ pip install krino-world
 
 ## API 密钥
 
-登录 KRINO WORLD，在 **设置 → API 密钥** 里创建一把。它以 `km_` 开头，只显示一次，删掉之前一直有效。像密码一样保管，最方便的是放进环境变量：
+登录 Metaxy，在 **设置 → API 密钥** 里创建一把。它以 `km_` 开头，只显示一次，删掉之前一直有效。像密码一样保管，最方便的是放进环境变量：
 
 ```bash
 export KRINO_API_KEY=km_...

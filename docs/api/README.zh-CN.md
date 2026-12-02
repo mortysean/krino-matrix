@@ -1,8 +1,8 @@
-# KRINO WORLD 接口
+# Metaxy 接口
 
 [English](README.md) | **简体中文**
 
-KRINO WORLD 应用背后的 HTTP 接口。网页版用的就是这些接口，它能做的你都能做。所有接口和请求、返回的格式都在 [`openapi.json`](openapi.json)（OpenAPI 3.1）里。这一页讲规范文件里看不出来的部分：连到哪里、怎么登录、流式回复怎么收、报错是什么意思。
+Metaxy 应用背后的 HTTP 接口。网页版用的就是这些接口，它能做的你都能做。所有接口和请求、返回的格式都在 [`openapi.json`](openapi.json)（OpenAPI 3.1）里。这一页讲规范文件里看不出来的部分：连到哪里、怎么登录、流式回复怎么收、报错是什么意思。
 
 最快的用法是 [`sdk/python`](../../sdk/python) 里的 Python 客户端（`pip install krino-world`）。同样的文档、每个接口都带示例的在线版：[krinomatrix.com/cn/developers](https://krinomatrix.com/cn/developers/)。
 
@@ -10,8 +10,8 @@ KRINO WORLD 应用背后的 HTTP 接口。网页版用的就是这些接口，�
 
 | 地区 | 应用 | 接口 |
 | --- | --- | --- |
-| 中国大陆 | `https://krinomatrix.com/cn/products/world/` | `https://krinomatrix.com/cn/products/world/api/` |
-| 国际 | `https://krinomatrix.com/global/products/world/` | `https://krinomatrix.com/global/products/world/api/` |
+| 中国大陆 | `https://krinomatrix.com/cn/products/metaxy/` | `https://krinomatrix.com/cn/products/metaxy/api/` |
+| 国际 | `https://krinomatrix.com/global/products/metaxy/` | `https://krinomatrix.com/global/products/metaxy/api/` |
 
 两个地区是**两套独立部署**，服务器、数据库、账号各自分开，用户数据不跨境。所以在一个地区注册的账号，在另一个地区不存在。
 
@@ -22,7 +22,7 @@ KRINO WORLD 应用背后的 HTTP 接口。网页版用的就是这些接口，�
 登录应用，在 设置 → API 密钥 里创建一把 **API 密钥**。它以 `km_` 开头，只显示一次，删掉之前一直有效。每个请求都放在 Bearer 头里：
 
 ```bash
-API=https://krinomatrix.com/cn/products/world/api
+API=https://krinomatrix.com/cn/products/metaxy/api
 curl -s $API/characters -H "Authorization: Bearer $KRINO_API_KEY"
 ```
 
@@ -111,7 +111,7 @@ data: {"reply": {…}, "user": {…}, "actions": […], "decision": {…}, "memo
 
 ## 其他接口
 
-`openapi.json` 里还有：角色编辑和版本（`/characters/*`）、`krino-persona/1` 人设包的导入导出、工坊（`/workshop/*`）、圈子（`/social/*`）、KRINO GLASSES 设备接口（`/devices/*`，包括 WebSocket `/devices/ws`）、积分（`/credits`）、服务状态（`/health`、`/status`、`/services`）。
+`openapi.json` 里还有：角色编辑和版本（`/characters/*`）、`krino-persona/1` 人设包的导入导出、工坊（`/workshop/*`）、圈子（`/social/*`）、Metaxy G1 设备接口（`/devices/*`，包括 WebSocket `/devices/ws`）、积分（`/credits`）、服务状态（`/health`、`/status`、`/services`）。
 
 ## 报错
 

@@ -1,4 +1,4 @@
-"""KRINO WORLD client: pick a character, chat (whole replies or streamed), manage memories, synthesize speech.
+"""Metaxy client: pick a character, chat (whole replies or streamed), manage memories, synthesize speech.
 
     from krino_world import Client
 
@@ -21,7 +21,7 @@ from typing import Any, Iterator
 import httpx
 
 SITE = "https://krinomatrix.com"
-REGIONS = {"cn": f"{SITE}/cn/products/world", "global": f"{SITE}/global/products/world"}
+REGIONS = {"cn": f"{SITE}/cn/products/metaxy", "global": f"{SITE}/global/products/metaxy"}
 
 
 class KrinoError(Exception):

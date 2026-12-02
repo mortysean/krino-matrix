@@ -1,8 +1,8 @@
-# KRINO WORLD API
+# Metaxy API
 
 **English** | [简体中文](README.zh-CN.md)
 
-The HTTP API behind the KRINO WORLD app. The web app uses the same endpoints, so anything it does you can do too. Every endpoint, with its request and response schema, is in [`openapi.json`](openapi.json) (OpenAPI 3.1). This page covers what the schema can't: where to connect, how to sign in, how streaming works, and what errors mean.
+The HTTP API behind the Metaxy app. The web app uses the same endpoints, so anything it does you can do too. Every endpoint, with its request and response schema, is in [`openapi.json`](openapi.json) (OpenAPI 3.1). This page covers what the schema can't: where to connect, how to sign in, how streaming works, and what errors mean.
 
 The quickest way in is the Python client in [`sdk/python`](../../sdk/python) (`pip install krino-world`). The same docs, with an example for every endpoint, are online at [krinomatrix.com/global/developers](https://krinomatrix.com/global/developers/).
 
@@ -10,8 +10,8 @@ The quickest way in is the Python client in [`sdk/python`](../../sdk/python) (`p
 
 | Region | App | API |
 | --- | --- | --- |
-| Mainland China | `https://krinomatrix.com/cn/products/world/` | `https://krinomatrix.com/cn/products/world/api/` |
-| International | `https://krinomatrix.com/global/products/world/` | `https://krinomatrix.com/global/products/world/api/` |
+| Mainland China | `https://krinomatrix.com/cn/products/metaxy/` | `https://krinomatrix.com/cn/products/metaxy/api/` |
+| International | `https://krinomatrix.com/global/products/metaxy/` | `https://krinomatrix.com/global/products/metaxy/api/` |
 
 The two regions are **separate deployments** with their own servers, databases and accounts. User data never crosses between them, so an account made in one region does not exist in the other.
 
@@ -22,7 +22,7 @@ A server you run yourself serves the API at `http://<host>:8630/api/`.
 Sign in to the app and create an **API key** under Settings → API keys. It starts with `km_`, is shown only once and stays valid until you delete it. Send it as a Bearer header on every request:
 
 ```bash
-API=https://krinomatrix.com/global/products/world/api
+API=https://krinomatrix.com/global/products/metaxy/api
 curl -s $API/characters -H "Authorization: Bearer $KRINO_API_KEY"
 ```
 
@@ -111,7 +111,7 @@ A character remembers what matters about you. You can see, correct and remove al
 
 ## Everything else
 
-`openapi.json` also covers the character editor and versions (`/characters/*`), character import and export as `krino-persona/1` packages, the workshop (`/workshop/*`), the social circle (`/social/*`), the KRINO GLASSES device bridge (`/devices/*`, including the WebSocket `/devices/ws`), credits (`/credits`) and service status (`/health`, `/status`, `/services`).
+`openapi.json` also covers the character editor and versions (`/characters/*`), character import and export as `krino-persona/1` packages, the workshop (`/workshop/*`), the social circle (`/social/*`), the Metaxy G1 device bridge (`/devices/*`, including the WebSocket `/devices/ws`), credits (`/credits`) and service status (`/health`, `/status`, `/services`).
 
 ## Errors
 
