@@ -4,7 +4,7 @@
 
 The HTTP API behind the Metaxy app. The web app uses the same endpoints, so anything it does you can do too. Every endpoint, with its request and response schema, is in [`openapi.json`](openapi.json) (OpenAPI 3.1). This page covers what the schema can't: where to connect, how to sign in, how streaming works, and what errors mean.
 
-The quickest way in is the Python client in [`sdk/python`](../../sdk/python) (`pip install krino-world`). The same docs, with an example for every endpoint, are online at [krinomatrix.com/global/developers](https://krinomatrix.com/global/developers/).
+The quickest way in is the Python client in [`sdk/python`](../../sdk/python) (`pip install metaxy-world`). The same docs, with an example for every endpoint, are online at [krinomatrix.com/global/developers](https://krinomatrix.com/global/developers/).
 
 ## Base URLs
 
@@ -23,7 +23,7 @@ Sign in to the app and create an **API key** under Settings → API keys. It sta
 
 ```bash
 API=https://krinomatrix.com/global/products/metaxy/api
-curl -s $API/characters -H "Authorization: Bearer $KRINO_API_KEY"
+curl -s $API/characters -H "Authorization: Bearer $METAXY_API_KEY"
 ```
 
 An API key can do everything the app does except manage keys and delete the account; those need a signed-in browser. Keep it like a password, and delete it in Settings if it leaks.

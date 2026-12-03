@@ -1,12 +1,14 @@
-# krino-world (Python)
+# metaxy-world (Python)
 
 **English** | [简体中文](https://github.com/mortysean/krino-matrix/blob/main/sdk/python/README.zh-CN.md)
 
 A Python client for the [Metaxy API](https://github.com/mortysean/krino-matrix/blob/main/docs/api/README.md). It needs Python 3.10+ and its only dependency is `httpx`.
 
 ```bash
-pip install krino-world
+pip install metaxy-world
 ```
+
+Before 0.3.0 this package was called `krino-world` (`import krino_world`, `KrinoError`, `KRINO_API_KEY`). The old names still work, but new code should use `metaxy_world`, `MetaxyError` and `METAXY_API_KEY`.
 
 Full reference and quick start: [krinomatrix.com/global/developers](https://krinomatrix.com/global/developers/) ([mainland China site](https://krinomatrix.com/cn/developers/)).
 
@@ -15,15 +17,15 @@ Full reference and quick start: [krinomatrix.com/global/developers](https://krin
 Sign in to Metaxy and create a key under **Settings → API keys**. It starts with `km_`, is shown only once, and stays valid until you delete it. Keep it like a password; the easiest place is an environment variable:
 
 ```bash
-export KRINO_API_KEY=km_...
+export METAXY_API_KEY=km_...
 ```
 
 ## Usage
 
 ```python
-from krino_world import Client, KrinoError
+from metaxy_world import Client, MetaxyError
 
-with Client(region="global") as kw:          # reads KRINO_API_KEY; "cn" for the mainland China site
+with Client(region="global") as kw:          # reads METAXY_API_KEY; "cn" for the mainland China site
     character = kw.characters()[0]
     session = kw.start_session(character["id"])
     print(session["greeting"])
@@ -60,5 +62,5 @@ with Client(region="global") as kw:          # reads KRINO_API_KEY; "cn" for the
 - Your own server: `Client(base_url="http://127.0.0.1:8630")`.
 - Pass the key directly: `Client(region="cn", api_key="km_…")`.
 - No key? `kw.login("me", "secret")` signs in with a password instead; that token expires after a week.
-- A refused request raises `KrinoError`, with `.status` (the HTTP status) and `.message` (the server's explanation).
+- A refused request raises `MetaxyError`, with `.status` (the HTTP status) and `.message` (the server's explanation).
 - The two regions have separate accounts. See [Base URLs](https://github.com/mortysean/krino-matrix/blob/main/docs/api/README.md#base-urls).

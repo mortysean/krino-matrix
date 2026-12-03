@@ -1,5 +1,0 @@
-"""Python client for the Metaxy API."""
-from .client import REGIONS, Client, Event, KrinoError
-
-__all__ = ["Client", "Event", "KrinoError", "REGIONS"]
-__version__ = "0.2.0"

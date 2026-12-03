@@ -1,8 +1,8 @@
 """Metaxy client: pick a character, chat (whole replies or streamed), manage memories, synthesize speech.
 
-    from krino_world import Client
+    from metaxy_world import Client
 
-    with Client(region="global", api_key="km_...") as kw:   # or set KRINO_API_KEY
+    with Client(region="global", api_key="km_...") as kw:   # or set METAXY_API_KEY
         fish = kw.characters()[0]
         session = kw.start_session(fish["id"])
         for event in kw.stream(session["id"], "hello"):
@@ -24,13 +24,16 @@ SITE = "https://krinomatrix.com"
 REGIONS = {"cn": f"{SITE}/cn/products/metaxy", "global": f"{SITE}/global/products/metaxy"}
 
 
-class KrinoError(Exception):
+class MetaxyError(Exception):
     """A request the server refused. status is the HTTP status, message the server's own explanation."""
 
     def __init__(self, status: int, message: str):
         super().__init__(f"{status}: {message}")
         self.status = status
         self.message = message
+
+
+KrinoError = MetaxyError  # the name before 0.3.0 (package krino-world); kept so old code still catches it
 
 
 @dataclass
@@ -44,7 +47,7 @@ class Client:
     """base_url is where the app lives (its API is under /api/); region picks one of the two official sites.
 
     api_key is a key from Settings → API keys in the app (starts with km_); without one, the client reads
-    the KRINO_API_KEY environment variable. You can also call login() instead, which gives a token that expires.
+    the METAXY_API_KEY environment variable (the old name KRINO_API_KEY still works). You can also call login() instead, which gives a token that expires.
     The two regions are separate deployments with separate accounts: a key made on cn does not work on global.
     """
 
@@ -59,7 +62,7 @@ class Client:
         if base_url is None and region not in REGIONS:
             raise ValueError(f"region must be one of {sorted(REGIONS)}, or pass base_url")
         self.base_url = (base_url or REGIONS[region]).rstrip("/")
-        self.token = api_key or token or os.environ.get("KRINO_API_KEY") or None
+        self.token = api_key or token or os.environ.get("METAXY_API_KEY") or os.environ.get("KRINO_API_KEY") or None
         self._http = httpx.Client(base_url=f"{self.base_url}/api", timeout=timeout)
 
     def __enter__(self) -> Client:
@@ -84,7 +87,7 @@ class Client:
             message = r.json().get("detail", r.text)
         except ValueError:
             message = r.text
-        raise KrinoError(r.status_code, message if isinstance(message, str) else json.dumps(message, ensure_ascii=False))
+        raise MetaxyError(r.status_code, message if isinstance(message, str) else json.dumps(message, ensure_ascii=False))
 
     def request(self, method: str, path: str, **kwargs) -> Any:
         """Any endpoint under /api/, for what the named methods don't cover. Returns the decoded JSON."""

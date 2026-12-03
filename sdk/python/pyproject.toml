@@ -3,14 +3,14 @@ requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "krino-world"
-version = "0.2.0"
+name = "metaxy-world"
+version = "0.3.0"
 description = "Python client for the Metaxy API: AI characters that remember you"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "Apache-2.0" }
 authors = [{ name = "Krino Matrix", email = "support@krinomatrix.com" }]
-keywords = ["krino", "ai", "character", "companion", "chat", "memory", "sdk"]
+keywords = ["metaxy", "krino", "ai", "character", "companion", "chat", "memory", "sdk"]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",
@@ -34,7 +34,7 @@ Source = "https://github.com/mortysean/krino-matrix/tree/main/sdk/python"
 Issues = "https://github.com/mortysean/krino-matrix/issues"
 
 [tool.setuptools]
-packages = ["krino_world"]
+packages = ["metaxy_world"]
 
 [tool.setuptools.package-data]
-krino_world = ["py.typed"]
+metaxy_world = ["py.typed"]

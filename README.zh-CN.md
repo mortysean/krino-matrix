@@ -16,11 +16,11 @@
 Metaxy 是一个 AI 角色平台，角色会记得你。在浏览器里就能和她们用文字、语音聊天：[krinomatrix.com/cn/products/metaxy/](https://krinomatrix.com/cn/products/metaxy/)（中国大陆）、[krinomatrix.com/global/products/metaxy/](https://krinomatrix.com/global/products/metaxy/)（国际）。SDK 用的接口和网页版完全一样。
 
 ```bash
-pip install krino-world
+pip install metaxy-world
 ```
 
 ```python
-from krino_world import Client
+from metaxy_world import Client
 
 with Client(region="cn") as kw:
     kw.login("me", "secret")
@@ -79,7 +79,7 @@ print(result.labels.best)       # 选择分布
 ## 目录
 
 ```
-sdk/python/        krino-world Python 客户端
+sdk/python/        metaxy-world Python 客户端
 docs/api/          接口说明（README.md）和规范（openapi.json）
 model/network.py   MatrixModel：编码器、精炼 Transformer、三个输出头
 model/dataset.py   krino-matrix/1 样本和标注格式

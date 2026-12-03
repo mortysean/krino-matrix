@@ -16,11 +16,11 @@ The open parts of [KRINO MATRIX](https://krinomatrix.com): a client SDK and API 
 Metaxy is a platform of AI characters that remember you. You can talk to them by text or voice in the browser, at [krinomatrix.com/cn/products/metaxy/](https://krinomatrix.com/cn/products/metaxy/) (mainland China) or [krinomatrix.com/global/products/metaxy/](https://krinomatrix.com/global/products/metaxy/) (international). The SDK uses the same API as the app.
 
 ```bash
-pip install krino-world
+pip install metaxy-world
 ```
 
 ```python
-from krino_world import Client
+from metaxy_world import Client
 
 with Client(region="global") as kw:
     kw.login("me", "secret")
@@ -79,7 +79,7 @@ The scores are relative preferences within one set of candidates. They are not p
 ## Layout
 
 ```
-sdk/python/        krino-world Python client
+sdk/python/        metaxy-world Python client
 docs/api/          API guide (README.md) and schema (openapi.json)
 model/network.py   MatrixModel: encoder, refining transformer, three heads
 model/dataset.py   the krino-matrix/1 case and label format
